@@ -90,13 +90,16 @@ class _AddPage_3State extends State<AddPage_3> {
           _tourData == null
             ? const Center(child: CircularProgressIndicator())
             : Center(
-                child: PlanCard(
-                  title: _tourData!['tour_name'] ?? '',
-                  startDate: _tourData!['start_date'] ?? '',
-                  endDate: _tourData!['end_date'] ?? '',
-                  size_h: height * 0.38,
-                  size_w: width * 0.75,
-                  tour_id: widget.tour_id,
+                child: IgnorePointer(
+                  ignoring: true,
+                  child: PlanCard(
+                    title: _tourData!['tour_name'] ?? '',
+                    startDate: _tourData!['start_date'] ?? '',
+                    endDate: _tourData!['end_date'] ?? '',
+                    size_h: height * 0.38,
+                    size_w: width * 0.75,
+                    tour_id: widget.tour_id,
+                  ),
                 ),
               ),
 

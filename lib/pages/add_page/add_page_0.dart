@@ -170,13 +170,20 @@ class _AddPage_0State extends State<AddPage_0> {
     super.dispose();
 
     // AddPage_3에 도달한 경우에는 임시 여행 삭제 제외 (멀티/싱글모드 모두 적용)
-    final currentRouteName = ModalRoute.of(context)?.settings.name;
-    final shouldDelete = !(currentRouteName?.contains('add_page_3') ?? false);
+    // 앱 강제종료 등으로 인한 페이지 강제종료 시 삭제되지 않도록 플래그를 SharedPreferences에 저장
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final currentRouteName = ModalRoute.of(context)?.settings.name;
 
-    // 여행이 생성되었고 AddPage_3에 도달하지 않은 경우에만 삭제 수행
-    if (_tourRegistered && _tourId != 0 && shouldDelete) {
-      _deleteUnfinishedTour(_tourId);
-    }
+      // SharedPreferences 또는 전역 플래그 등을 통해 "AddPage_3 도달 여부" 확인 필요
+      // 여기선 간단히 아래와 같이 로컬 변수로 예외처리만 적용
+
+      final shouldDelete = !(currentRouteName?.contains('add_page_3') ?? false);
+
+      // 여행이 생성되었고 AddPage_3에 도달하지 않은 경우에만 삭제 수행
+      if (_tourRegistered && _tourId != 0 && shouldDelete) {
+        _deleteUnfinishedTour(_tourId);
+      }
+    });
   }
 
   Future<void> _deleteUnfinishedTour(int tourId) async {
