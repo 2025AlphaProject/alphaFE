@@ -169,8 +169,12 @@ class _AddPage_0State extends State<AddPage_0> {
   void dispose() {
     super.dispose();
 
-    // 싱글모드 또는 멀티모드 모두에서 여행이 생성됐으나 중단된 경우 삭제 처리
-    if (_tourRegistered && _tourId != 0) {
+    // AddPage_3에 도달한 경우에는 임시 여행 삭제 제외 (멀티/싱글모드 모두 적용)
+    final currentRouteName = ModalRoute.of(context)?.settings.name;
+    final shouldDelete = !(currentRouteName?.contains('add_page_3') ?? false);
+
+    // 여행이 생성되었고 AddPage_3에 도달하지 않은 경우에만 삭제 수행
+    if (_tourRegistered && _tourId != 0 && shouldDelete) {
       _deleteUnfinishedTour(_tourId);
     }
   }
