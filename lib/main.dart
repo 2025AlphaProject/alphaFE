@@ -27,6 +27,7 @@
 *   9. gps.dart
 * */
 
+import 'package:alpha_fe/pages/add_page/add_page_test.dart';
 import 'package:alpha_fe/pages/loading_page/page_controller.dart';
 import 'package:alpha_fe/services/access_token/get_access_token_from_refresh_token.dart';
 import 'package:alpha_fe/services/global_context/global_context.dart';
@@ -162,17 +163,18 @@ Future<void> main() async {
             // 스플래시 효과 완전히 비활성화
             splashFactory: NoSplash.splashFactory,
           ),
-          home: kIsWeb
-              ? Center(
-                  child: Container(
-                    width: 430,
-                    color: Colors.white,
-                    child: LoginPageController(kakaoNativeAppKey: kakaoNativeAppKey, kakaoJavaScriptAppKey: kakaoJavaScriptAppKey,),
-                  ),
-                )
-              : (accessToken?.isNotEmpty == true)
-                  ? MainScreen()
-                  : LoginPageController(kakaoNativeAppKey: kakaoNativeAppKey, kakaoJavaScriptAppKey: kakaoJavaScriptAppKey,),
+          home: AddPageTest(),
+          // home: kIsWeb
+          //     ? Center(
+          //         child: Container(
+          //           width: 430,
+          //           color: Colors.white,
+          //           child: LoginPageController(kakaoNativeAppKey: kakaoNativeAppKey, kakaoJavaScriptAppKey: kakaoJavaScriptAppKey,),
+          //         ),
+          //       )
+          //     : (accessToken?.isNotEmpty == true)
+          //         ? MainScreen()
+          //         : LoginPageController(kakaoNativeAppKey: kakaoNativeAppKey, kakaoJavaScriptAppKey: kakaoJavaScriptAppKey,),
         ),
       ),
     ),
